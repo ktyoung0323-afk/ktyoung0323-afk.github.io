@@ -42,7 +42,7 @@
   /* header */
   .site-head{padding:18px 0 6px}
   .head-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
-  .brand{display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); font-weight:700; font-size:15px}
+  .brand{display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); font-weight:700; font-size:15px; white-space:nowrap}
   .brand .dot{width:26px;height:26px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px}
   .head-links{display:flex; gap:14px; font-size:13.5px; color:var(--muted)}
   .head-links a{color:var(--muted); text-decoration:none; border-bottom:1px solid transparent}
@@ -77,8 +77,8 @@
   /* fields */
   .field{margin-bottom:18px}
   .field:last-child{margin-bottom:0}
-  .field-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
-  label.lbl{font-size:13.5px; font-weight:700; color:#2b3b33}
+  .field-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; margin-bottom:8px}
+  label.lbl{font-size:13.5px; font-weight:700; color:#2b3b33; word-break:keep-all}
   .hint{font-size:11.5px; color:var(--muted)}
   .input-row{display:flex; align-items:center; gap:8px}
   .input-shell{flex:1; display:flex; align-items:center; gap:6px; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:0 12px; transition:border-color .15s, box-shadow .15s}
@@ -158,7 +158,7 @@
   .swatch{width:9px;height:9px;border-radius:3px;display:inline-block}
   .swatch.safe{background:#0f6b4f}
   .swatch.over{background:#c33f36}
-  .limit-marks{position:relative; height:16px; margin-top:2px}
+  .limit-marks{position:relative; height:18px; margin-top:5px}
   .limit-mark{position:absolute; top:0; transform:translateX(-50%); font-size:10.5px; color:var(--muted); white-space:nowrap}
   .limit-mark::before{content:""; position:absolute; left:50%; top:-6px; width:1px; height:5px; background:#c9c4b5}
   .shield-rows{display:grid; grid-template-columns:1fr; gap:1px; margin-top:12px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden}
@@ -215,6 +215,12 @@
     .card{padding:16px 14px}
     .input-shell input{font-size:16px}
     .head-links{gap:10px; font-size:12.5px}
+    .srow{font-size:13px}
+  }
+  @media (max-width:430px){
+    .head-links{display:none}
+    .brand{font-size:14px}
+    h1{font-size:23px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -405,7 +411,7 @@
       </div>
 
       <div class="shield-rows">
-        <div class="srow"><span class="k">보호 대상 합계 (원금 + 세후이자 + 같은 은행 기존 잔액)</span><span class="v" id="shield-total">103,666,000원</span></div>
+        <div class="srow"><span class="k">보호 대상 합계 (원금+이자+기존잔액)</span><span class="v" id="shield-total">103,666,000원</span></div>
         <div class="srow hl"><span class="k">한도 내 보호 금액</span><span class="v" id="shield-safe">100,000,000원</span></div>
         <div class="srow"><span class="k">한도 초과 금액</span><span class="v" id="shield-over">3,666,000원</span></div>
       </div>
