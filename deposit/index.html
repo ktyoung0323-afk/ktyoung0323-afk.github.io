@@ -359,7 +359,7 @@
       <table class="rows">
         <tbody>
           <tr><th>세전 이자</th><td><span id="pre-interest">4,333,333</span><span class="unit">원</span></td></tr>
-          <tr><th>이자소득세 <span id="tax-label" style="font-weight:500;color:var(--muted);font-size:12px">(15.4%)</span></th><td class="neg">−<span id="tax-amount">667,333</span><span class="unit">원</span></td></tr>
+          <tr><th>이자소득세 <span id="tax-label" style="font-weight:500;color:var(--muted);font-size:12px">(15.4%)</span></th><td class="neg"><span id="tax-sign">−</span><span id="tax-amount">667,333</span><span class="unit">원</span></td></tr>
           <tr class="total"><th>세후 이자</th><td><span id="net-interest-2">3,666,000</span><span class="unit">원</span></td></tr>
           <tr class="total"><th>만기 실수령액 (원금+세후이자)</th><td><span id="maturity-2">103,666,000</span><span class="unit">원</span></td></tr>
         </tbody>
@@ -537,12 +537,16 @@
     $("#net-interest-2").textContent = fmt(r.net);
     $("#pre-interest").textContent = fmt(r.interest);
     $("#tax-amount").textContent = fmt(r.tax);
-    $("#tax-label").textContent = "(" + (st.taxRate * 100).toFixed(1).replace(/\.0$/, "") + "%)";
+    $("#tax-sign").style.display = r.tax > 0 ? "" : "none";
+    $("#tax-label").textContent = st.taxRate === 0 ? "(비과세)"
+      : st.taxRate === 0.014 ? "(세금우대 1.4%)"
+      : "(" + (st.taxRate * 100).toFixed(1).replace(/\.0$/, "") + "%)";
     $("#maturity").textContent = fmt(maturity) + "원";
     $("#maturity-2").textContent = fmt(maturity);
     $("#principal-out").textContent = fmt(st.principal) + "원";
     $("#term-hint").textContent = st.months > 0
-      ? (st.months % 12 === 0 ? (st.months / 12) + "년" : Math.floor(st.months / 12) + "년 " + (st.months % 12) + "개월")
+      ? (st.months < 12 ? st.months + "개월"
+        : (st.months % 12 === 0 ? (st.months / 12) + "년" : Math.floor(st.months / 12) + "년 " + (st.months % 12) + "개월"))
       : "1개월 이상 입력";
 
     /* 비교 금리 */
